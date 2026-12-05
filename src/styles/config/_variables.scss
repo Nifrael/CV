@@ -9,35 +9,56 @@ $breakpoint-desktop-xxl: 1440px;
 // Fin des breakpoints
 
 // Début des couleurs
-// Provisoires : à remplacer par la charte du CV une fois la maquette validée.
+// Palette de la maquette validée. Pour ajuster une teinte, changez-la ICI uniquement :
+// tout le site suit. Les teintes « texte » doivent garder un contraste AA (4.5:1)
+// sur le blanc ; les teintes « vif » ne servent qu'aux traits, pastilles et grands titres.
 // Ces variables SCSS n'alimentent que les tokens :root ci-dessous ;
-// un composant consomme toujours var(--color-*), jamais $blanc.
+// un composant consomme toujours var(--color-*), jamais $encre.
 
 $blanc: #ffffff;
-$gris-clair: #f2f2f2;
-$gris: #6b6b6b;
-$noir: #1a1a1a;
+$encre: #0a0a0a;
+$gris-fonce: #2b2b2b;
+$gris: #5c5c5c;
+$gris-clair: #8a8a8a; // onglets inactifs, uniquement en grand (≥ 24px)
+$filet: #ececec;
+
+$bleu-fjord: #194853;
+
+$vert-pharma: #0b6b4f;
+$vert-pharma-vif: #14b886;
+
+$indigo-web: #4a35d4;
+$indigo-web-vif: #7c6cff;
 
 // Fin des couleurs
 
 :root {
   // Fonds
   --color-bg-primary: #{$blanc};
-  --color-bg-secondary: #{$gris-clair};
-  --color-bg-inversed: #{$noir};
 
   // Textes
-  --color-text: #{$noir};
+  --color-text: #{$encre};
+  --color-text-body: #{$gris-fonce};
   --color-text-secondary: #{$gris};
-  --color-text-inversed: #{$blanc};
+  --color-text-muted: #{$gris-clair};
+  --color-text-inversed: #{$blanc}; // texte sur la bande colorée
 
-  // Actions
-  --color-action: #{$noir};
-  --color-action-hover: #{$gris};
+  // Traits
+  --color-border: #{$filet};
+  --color-border-strong: #{$encre};
 
-  // Traits et accents
-  --color-accent: #{$noir};
-  --color-border: #{$gris-clair};
+  // Couleur de base du CV : bande de gauche (accueil, contact), nom de famille
+  --color-fjord: #{$bleu-fjord};
+
+  // Univers
+  --color-pharma: #{$vert-pharma};
+  --color-pharma-vif: #{$vert-pharma-vif};
+  --color-web: #{$indigo-web};
+  --color-web-vif: #{$indigo-web-vif};
+
+  // Accent courant : fjord par défaut, redéfini par data-univers (--color-pharma / --color-web)
+  --color-accent: var(--color-fjord);
+  --color-accent-vif: var(--color-fjord);
 
   // Échelle typographique
   --base-size: 1rem;
@@ -49,6 +70,9 @@ $noir: #1a1a1a;
   --h3: calc(var(--h4) * var(--scale));
   --h2: calc(var(--h3) * var(--scale));
   --h1: calc(var(--h2) * var(--scale));
+  // Titres d'affiche, hors échelle : ils suivent la largeur de l'écran
+  --display: clamp(5rem, 11vw, 11rem);
+  --display-m: clamp(3.5rem, 7vw, 7rem);
 
   // Espacements
   --espace-xs: 0.25rem;
@@ -66,4 +90,6 @@ $noir: #1a1a1a;
   // Conteneur
   --largeur-max: 72rem;
   --gouttiere: var(--espace-m);
+  --largeur-navigation: 22rem;
+  --largeur-texte: 38rem;
 }
