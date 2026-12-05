@@ -1,0 +1,69 @@
+// Breakpoints pour les media queries
+// (les media queries n'acceptent pas les variables CSS : on garde des variables SCSS)
+
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-desktop-xl: 1280px;
+$breakpoint-desktop-xxl: 1440px;
+
+// Fin des breakpoints
+
+// Début des couleurs
+// Provisoires : à remplacer par la charte du CV une fois la maquette validée.
+// Ces variables SCSS n'alimentent que les tokens :root ci-dessous ;
+// un composant consomme toujours var(--color-*), jamais $blanc.
+
+$blanc: #ffffff;
+$gris-clair: #f2f2f2;
+$gris: #6b6b6b;
+$noir: #1a1a1a;
+
+// Fin des couleurs
+
+:root {
+  // Fonds
+  --color-bg-primary: #{$blanc};
+  --color-bg-secondary: #{$gris-clair};
+  --color-bg-inversed: #{$noir};
+
+  // Textes
+  --color-text: #{$noir};
+  --color-text-secondary: #{$gris};
+  --color-text-inversed: #{$blanc};
+
+  // Actions
+  --color-action: #{$noir};
+  --color-action-hover: #{$gris};
+
+  // Traits et accents
+  --color-accent: #{$noir};
+  --color-border: #{$gris-clair};
+
+  // Échelle typographique
+  --base-size: 1rem;
+  --scale: 1.2;
+  --little-text: calc((var(--base-size) * 0.8));
+  --p: calc(var(--base-size) * var(--scale));
+  --h5: calc(var(--p) * var(--scale));
+  --h4: calc(var(--h5) * var(--scale));
+  --h3: calc(var(--h4) * var(--scale));
+  --h2: calc(var(--h3) * var(--scale));
+  --h1: calc(var(--h2) * var(--scale));
+
+  // Espacements
+  --espace-xs: 0.25rem;
+  --espace-s: 0.5rem;
+  --espace-m: 1rem;
+  --espace-l: 2rem;
+  --espace-xl: 4rem;
+  --espace-xxl: 6rem;
+
+  // Rayons
+  --rayon-s: 4px;
+  --rayon-m: 8px;
+  --rayon-rond: 50%;
+
+  // Conteneur
+  --largeur-max: 72rem;
+  --gouttiere: var(--espace-m);
+}
