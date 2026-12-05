@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import "@styles/global.scss";
 
 type Props = {
@@ -19,6 +20,12 @@ const { titre, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{titre}</title>
     <meta name="description" content={description} />
+    <!-- Signale tout de suite que JS est actif : les panneaux inactifs sont masqués
+         dès le premier affichage (sans JS, tout reste visible). -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
+
+    <Font cssVariable="--font-title" preload />
+    <Font cssVariable="--font-text" preload />
   </head>
   <body>
     <slot />

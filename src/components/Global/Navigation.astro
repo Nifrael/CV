@@ -1,0 +1,162 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Props = {
+  nom: { prenom: string; nom: string };
+  univers: CollectionEntry<"univers">[];
+  contact: { libelle: string; resume: string };
+};
+
+const { nom, univers, contact } = Astro.props;
+
+const onglets = [
+  ...univers.map((u) => ({ id: u.id, ...u.data.onglet })),
+  { id: "contact", libelle: contact.libelle, libelleCourt: contact.libelle, resume: contact.resume },
+];
+---
+
+<!-- data-navigation : onglets.ts y pose data-univers, la bande prend la couleur de l'onglet ouvert -->
+<nav class="navigation" aria-label="CV" data-navigation>
+  <!-- Le span garde le prénom et le nom dans un seul bloc de texte : dans un lien
+       en flex, l'espace entre deux éléments séparés disparaîtrait. -->
+  <a class="navigation__nom" href="#accueil"><span>{nom.prenom} <em>{nom.nom}</em></span></a>
+
+  <!-- Liens d'ancre sans JS ; le script onglets.ts en fait de vrais onglets -->
+  <ul class="navigation__onglets" role="list" data-onglets>
+    {
+      onglets.map((o) => (
+        <li>
+          <a class="onglet" id={`onglet-${o.id}`} href={`#${o.id}`}>
+            <span class="onglet__libelle">
+              <span class="onglet__long">{o.libelle}</span>
+              <span class="onglet__court">{o.libelleCourt}</span>
+            </span>
+            <span class="onglet__resume">{o.resume}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style lang="scss">
+  @use "@styles/config/variables" as *;
+  @use "@styles/config/mixin" as *;
+
+  // Bande colorée : fond = couleur de l'univers ouvert (bleu fjord sur l'accueil et
+  // le contact), texte blanc. Les teintes « texte » des univers sont assez
+  // foncées pour un contraste AA avec le blanc.
+  .navigation {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-s);
+    padding: var(--espace-m) var(--espace-l) 0;
+    background-color: var(--color-accent);
+    color: var(--color-text-inversed);
+    transition: background-color 0.4s ease;
+
+    // Le contour de focus par défaut prend la couleur d'accent : invisible sur la bande
+    :focus-visible {
+      outline-color: currentColor;
+    }
+  }
+
+  .navigation__nom {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--font-title);
+    font-size: var(--h4);
+    text-decoration: none;
+  }
+
+  // Téléphone : onglets côte à côte, soulignés quand actifs
+  // onglets.ts remplace role="list" par role="tablist" : le reset de _base.scss
+  // ne s'applique plus, on retire donc les puces ici.
+  .navigation__onglets {
+    display: flex;
+    gap: var(--espace-l);
+    list-style: none;
+  }
+
+  .onglet {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 2.75rem;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
+    text-decoration: none;
+    // 0.8 garde un contraste AA du texte atténué sur chaque fond de la bande
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+
+    &[aria-selected="true"] {
+      opacity: 1;
+      border-bottom-color: currentColor;
+    }
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .onglet__libelle {
+    display: flex;
+    align-items: center;
+  }
+
+  .onglet__long,
+  .onglet__resume {
+    display: none;
+  }
+
+  // Ordinateur : bande verticale à gauche, grands onglets typographiques
+  @include breakpoint-up($breakpoint-desktop) {
+    .navigation {
+      align-self: start;
+      height: 100dvh;
+      gap: var(--espace-xl);
+      padding: var(--espace-xl) var(--espace-l);
+    }
+
+    .navigation__nom {
+      font-size: var(--h5);
+    }
+
+    .navigation__onglets {
+      flex-direction: column;
+      gap: var(--espace-m);
+    }
+
+    // Sans barre ni soulignement, l'onglet actif se distingue par l'opacité :
+    // 0.6 reste lisible (contraste ≥ 3:1, suffisant pour un texte de cette taille).
+    .onglet {
+      gap: var(--espace-xs);
+      border-bottom: none;
+      opacity: 0.6;
+    }
+
+    .onglet__libelle {
+      font-size: var(--h4);
+      line-height: 1.1;
+    }
+
+    .onglet__court {
+      display: none;
+    }
+
+    .onglet__long,
+    .onglet__resume {
+      display: block;
+    }
+
+    .onglet__resume {
+      font-size: var(--little-text);
+      font-weight: 400;
+    }
+  }
+</style>
