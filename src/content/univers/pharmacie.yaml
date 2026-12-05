@@ -1,0 +1,32 @@
+# Contenu provisoire : tout ce qui est entre crochets est à compléter.
+ordre: 1
+couleur: pharma
+onglet:
+  libelle: Pharmacie
+  libelleCourt: Pharmacie
+  resume: Officine, parcours, formation
+titre: Docteur en pharmacie
+intro: >-
+  La rigueur du médicament, l'écoute du patient, et une double compétence
+  numérique rare en officine. [À VALIDER]
+blocs:
+  - titre: Expérience
+    lignes:
+      - titre: "[À COMPLÉTER] Pharmacien adjoint"
+        detail: "[PHARMACIE] · [VILLE] · [ANNÉES]"
+      - titre: "[À COMPLÉTER] Stage de fin d'études"
+        detail: "[PHARMACIE] · [VILLE] · [ANNÉE]"
+  - titre: Formation
+    lignes:
+      - titre: Doctorat en pharmacie
+        detail: Université de Montpellier · 2011 — 2017
+  - titre: Compétences
+    lignes:
+      - titre: "[À COMPLÉTER] Dispensation et analyse d'ordonnances"
+        detail: "[DÉTAIL]"
+      - titre: "[À COMPLÉTER] Conseil officinal"
+        detail: "[DÉTAIL]"
+passerelle:
+  vers: developpeur
+  label: Aussi développeur web
+  phrase: "SafePills : un outil d'aide à l'automédication que j'ai conçu"

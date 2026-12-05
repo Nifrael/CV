@@ -1,0 +1,40 @@
+# Contenu provisoire : tout ce qui est entre crochets est à compléter.
+ordre: 2
+couleur: web
+onglet:
+  libelle: Développement web
+  libelleCourt: Web
+  resume: Projets, stack, freelance
+titre: Développeur web
+intro: >-
+  Des sites sobres, rapides et accessibles, du design à la mise en ligne.
+  Astro, TypeScript, SCSS. [À VALIDER]
+blocs:
+  - titre: Projets
+    lignes:
+      - titre: SafePills
+        detail: >-
+          Compatibilité d'un médicament sans ordonnance avec son profil de santé
+          · Astro, React, FastAPI, Gemini
+      - titre: MAM'CRAM
+        detail: Site vitrine d'un atelier de macramé, avec CMS · Astro, TypeScript, Keystatic, Cloudflare
+      - titre: Jeannelle
+        detail: Site vitrine d'un espace bien-être · Astro, TypeScript, Sass
+      - titre: L'Instant Soleana
+        detail: Site de soins et prestations · Astro, SCSS, JavaScript
+  - titre: Stack
+    lignes:
+      - titre: Astro · TypeScript · SCSS · React
+        detail: Front-end
+      - titre: Python · FastAPI · Node.js
+        detail: Back-end
+      - titre: Accessibilité · Performance · SEO
+        detail: Qualité · Git, Figma, Cloudflare
+  - titre: Formation
+    lignes:
+      - titre: "[À COMPLÉTER] Formation développeur web"
+        detail: "[ÉCOLE] · [ANNÉE]"
+passerelle:
+  vers: pharmacie
+  label: Ancien pharmacien
+  phrase: "Une spécialité santé : je parle le langage de vos utilisateurs"
