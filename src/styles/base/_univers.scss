@@ -12,3 +12,8 @@
   --color-accent: var(--color-web);
   --color-accent-vif: var(--color-web-vif);
 }
+
+[data-univers="loisirs"] {
+  --color-accent: var(--color-loisirs);
+  --color-accent-vif: var(--color-loisirs-vif);
+}
