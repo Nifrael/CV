@@ -4,8 +4,9 @@ import Layout from "@/layouts/Layout.astro";
 import Navigation from "@/components/Global/Navigation.astro";
 import Accueil from "@/components/Panneaux/Accueil.astro";
 import PanneauUnivers from "@/components/Panneaux/PanneauUnivers.astro";
+import Loisirs from "@/components/Panneaux/Loisirs.astro";
 import Contact from "@/components/Panneaux/Contact.astro";
-import { profil, contact } from "@/data/profil";
+import { profil, loisirs, contact } from "@/data/profil";
 import { universTries, cibleDePasserelle } from "@/lib/univers";
 
 const univers = universTries(await getCollection("univers"));
@@ -13,11 +14,12 @@ const univers = universTries(await getCollection("univers"));
 
 <Layout titre={`${profil.prenom} ${profil.nom} — CV`} description={profil.description}>
   <div class="cv">
-    <Navigation nom={profil} univers={univers} contact={contact.onglet} />
+    <Navigation nom={profil} univers={univers} loisirs={loisirs.onglet} contact={contact.onglet} />
 
     <main class="cv__contenu">
       <Accueil profil={profil} />
       {univers.map((u) => <PanneauUnivers univers={u} cible={cibleDePasserelle(univers, u)} />)}
+      <Loisirs loisirs={loisirs} />
       <Contact contact={contact} />
     </main>
   </div>

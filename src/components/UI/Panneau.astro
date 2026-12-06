@@ -6,7 +6,7 @@ import type { Couleur } from "@/lib/univers";
 type Props = {
   id: string;
   titreId: string;
-  univers?: Couleur;
+  univers?: Couleur | "loisirs"; // loisirs : teinte propre, hors collection
   actif?: boolean;
 };
 

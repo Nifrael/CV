@@ -4,13 +4,15 @@ import type { CollectionEntry } from "astro:content";
 type Props = {
   nom: { prenom: string; nom: string };
   univers: CollectionEntry<"univers">[];
+  loisirs: { libelle: string; resume: string };
   contact: { libelle: string; resume: string };
 };
 
-const { nom, univers, contact } = Astro.props;
+const { nom, univers, loisirs, contact } = Astro.props;
 
 const onglets = [
   ...univers.map((u) => ({ id: u.id, ...u.data.onglet })),
+  { id: "loisirs", libelle: loisirs.libelle, libelleCourt: loisirs.libelle, resume: loisirs.resume },
   { id: "contact", libelle: contact.libelle, libelleCourt: contact.libelle, resume: contact.resume },
 ];
 ---
@@ -76,9 +78,10 @@ const onglets = [
   // Téléphone : onglets côte à côte, soulignés quand actifs
   // onglets.ts remplace role="list" par role="tablist" : le reset de _base.scss
   // ne s'applique plus, on retire donc les puces ici.
+  // Quatre onglets doivent tenir sur 390 px : écart réduit à --espace-m
   .navigation__onglets {
     display: flex;
-    gap: var(--espace-l);
+    gap: var(--espace-m);
     list-style: none;
   }
 
@@ -116,14 +119,19 @@ const onglets = [
 
   // Ordinateur : bande verticale à gauche, grands onglets typographiques
   @include breakpoint-up($breakpoint-desktop) {
+    // Grille à trois rangées : les deux 1fr égales encadrent les onglets, qui sont
+    // ainsi centrés sur toute la hauteur de la bande ; le nom reste en haut.
     .navigation {
       align-self: start;
+      display: grid;
+      grid-template-rows: 1fr auto 1fr;
       height: 100dvh;
       gap: var(--espace-xl);
       padding: var(--espace-xl) var(--espace-l);
     }
 
     .navigation__nom {
+      align-self: start;
       font-size: var(--h5);
     }
 
