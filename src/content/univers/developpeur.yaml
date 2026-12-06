@@ -1,15 +1,20 @@
-# Contenu provisoire : tout ce qui est entre crochets est à compléter.
 ordre: 2
 couleur: web
 onglet:
   libelle: Développement web
   libelleCourt: Web
-  resume: Projets, stack, freelance
+  resume: Freelance, Enseignement, IA
 titre: Développeur web
 intro: >-
-  Des sites sobres, rapides et accessibles, du design à la mise en ligne.
-  Astro, TypeScript, SCSS. [À VALIDER]
+  Développeur freelance et formateur au Wagon : des sites sobres, rapides et
+  accessibles, du design à la mise en ligne. [À VALIDER]
 blocs:
+  - titre: Expérience
+    lignes:
+      - titre: Développeur web freelance
+        detail: À distance · depuis 2024
+      - titre: Lead Teacher
+        detail: Le Wagon · freelance · depuis 2025 (Teacher Assistant depuis 2024)
   - titre: Projets
     lignes:
       - titre: SafePills
@@ -26,15 +31,17 @@ blocs:
     lignes:
       - titre: Astro · TypeScript · SCSS · React
         detail: Front-end
-      - titre: Python · FastAPI · Node.js
+      - titre: Python · FastAPI · Node.js · Ruby on Rails
         detail: Back-end
       - titre: Accessibilité · Performance · SEO
         detail: Qualité · Git, Figma, Cloudflare
   - titre: Formation
     lignes:
-      - titre: "[À COMPLÉTER] Formation développeur web"
-        detail: "[ÉCOLE] · [ANNÉE]"
+      - titre: Master « Desarrollo con IA », développer avec l'IA
+        detail: BIG school · 2025 — 2026
+      - titre: Bootcamp développement web
+        detail: Le Wagon · 2023 — 2024
 passerelle:
   vers: pharmacie
-  label: Ancien pharmacien
+  label: Aussi pharmacien # [À VALIDER]
   phrase: "Une spécialité santé : je parle le langage de vos utilisateurs"

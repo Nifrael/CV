@@ -1,32 +1,48 @@
-# Contenu provisoire : tout ce qui est entre crochets est à compléter.
 ordre: 1
 couleur: pharma
 onglet:
   libelle: Pharmacie
   libelleCourt: Pharmacie
-  resume: Officine, parcours, formation
+  resume: PUI, Officine, Enseignement
 titre: Docteur en pharmacie
 intro: >-
-  La rigueur du médicament, l'écoute du patient, et une double compétence
-  numérique rare en officine. [À VALIDER]
+  Pharmacien adjoint chez les sapeurs-pompiers depuis 2019, coordinateur du vaccinodrome de Perpignan lors des vaccinations contre le COVID-19, chef de service depuis 2025.
 blocs:
   - titre: Expérience
     lignes:
-      - titre: "[À COMPLÉTER] Pharmacien adjoint"
-        detail: "[PHARMACIE] · [VILLE] · [ANNÉES]"
-      - titre: "[À COMPLÉTER] Stage de fin d'études"
-        detail: "[PHARMACIE] · [VILLE] · [ANNÉE]"
+      - titre: Pharmacien chef de service
+        detail: SDIS 66, sapeurs-pompiers des Pyrénées-Orientales · Perpignan · 2019 - 2026
+      - titre: Intervenant en immunologie et infectiologie
+        detail: GRETA · Perpignan · Depuis 2023
+      - titre: Pharmacien gérant et coordinateur du vaccinodrome
+        detail: Vaccinodrome de Perpignan · 2021 — 2022
+      - titre: Salarié étudiant en pharmacie d'officine
+        detail: Pharmacie du Polygone · Perpignan · 2013 — 2018
+      - titre: Externe en pharmacie hospitalière
+        detail: >-
+          Centre hospitalier de Perpignan · 2016 · Rédaction des livrets
+          Antidotes et Médicaments d'urgence
+      - titre: Externe en médecine interne et en soins intensifs de cardiologie
+        detail: CHU de Montpellier · 2015 — 2016
+  - titre: Recherche
+    lignes:
+      - titre: Thèse sur l'insuffisance cardiaque
+        detail: >-
+          Pistes pour une amélioration de la prescription hospitalière, de la
+          prise en charge à l'officine et de la prévention · 2017
+      - titre: « Reasons of Under Prescription in Heart Failure »
+        detail: >-
+          Auteur principal · Poster présenté au congrès international de
+          l'insuffisance cardiaque à Florence · 2016
   - titre: Formation
     lignes:
-      - titre: Doctorat en pharmacie
+      - titre: Doctorat en pharmacie, mention très bien
         detail: Université de Montpellier · 2011 — 2017
-  - titre: Compétences
-    lignes:
-      - titre: "[À COMPLÉTER] Dispensation et analyse d'ordonnances"
-        detail: "[DÉTAIL]"
-      - titre: "[À COMPLÉTER] Conseil officinal"
-        detail: "[DÉTAIL]"
+      - titre: DU Pharmacien de Sapeurs-Pompiers (SSSM)
+        detail: Universités de Limoges et de Bordeaux · 2021
+      - titre: "DU « Dopage : de l'analyse à la prévention »"
+        detail: Université de Montpellier · 2020
 passerelle:
   vers: developpeur
-  label: Aussi développeur web
-  phrase: "SafePills : un outil d'aide à l'automédication que j'ai conçu"
+  label: Lorsque les deux univers se croisent...
+  phrase: "SafePills : un outil d'aide à l'automédication en bêta"
