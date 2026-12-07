@@ -16,14 +16,25 @@ export const profil = {
 // Loisirs : un seul panneau, hors collection « univers » (ce n'est pas une casquette).
 // Les tailles des mots varient d'un loisir à l'autre : c'est le CSS qui les alterne.
 export const loisirs = {
-  onglet: { libelle: "Loisirs", resume: "[À COMPLÉTER]" },
-  titre: "Hors des heures de travail.", // [À VALIDER]
+  onglet: { libelle: "Loisirs", resume: "" },
+  titre: "Hors des heures de travail.",
   liste: [
-    { nom: "[LOISIR 1]", detail: "[UNE PHRASE]" },
-    { nom: "[LOISIR 2]", detail: "[UNE PHRASE]" },
-    { nom: "[LOISIR 3]", detail: "[UNE PHRASE]" },
-    { nom: "[LOISIR 4]", detail: "[UNE PHRASE]" },
-    { nom: "[LOISIR 5]", detail: "[UNE PHRASE]" },
+    {
+      nom: "Le Sport",
+      detail:
+        "Le pratiquer (en salle), mais également le regarder (à l'écran) : le Liverpool Football Club est le plus grand club du Monde.",
+    },
+    {
+      nom: "La Lecture",
+      detail:
+        "« Lire, c'est boire et manger. L'esprit qui ne lit pas maigrit comme le corps qui ne mange pas. »",
+    },
+    { nom: "La Musique", detail: "« La musique est la langue des émotions. »" },
+    { nom: "Cinéma et Séries", detail: "[UNE PHRASE]" },
+    {
+      nom: "Les Voyages",
+      detail: "« On voyage pour changer, non de lieu, mais d’idées. »",
+    },
   ],
 };
 
@@ -33,6 +44,9 @@ export const contact = {
   liens: [
     { libelle: "[EMAIL]", url: "mailto:[EMAIL]" },
     { libelle: "GitHub", url: "https://github.com/Nifrael" },
-    { libelle: "LinkedIn", url: "https://www.linkedin.com/in/julien-marchand-m66" },
+    {
+      libelle: "LinkedIn",
+      url: "https://www.linkedin.com/in/julien-marchand-m66",
+    },
   ],
 };

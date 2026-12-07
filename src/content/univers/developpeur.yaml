@@ -13,8 +13,18 @@ blocs:
     lignes:
       - titre: Développeur web freelance
         detail: À distance · depuis 2024
-      - titre: Lead Teacher
-        detail: Le Wagon · freelance · depuis 2025 (Teacher Assistant depuis 2024)
+        missions:
+          - "Développement de sites internet pour des clients aux objectifs précis."
+          - "Entretien avec les clients pour connaître leurs besoins, afin de proposer un produit le plus adapté aux demandes."
+      - titre: Lead Teacher · Le Wagon
+        detail: Freelance · depuis 2025
+        missions:
+          - "Animation de livecodes dans le cadre du bootcamp de développement web."
+          - "Encadrement des apprenants sur des sessions de Helpdesk consacrées aux exercices du Bootcamp, ou au développement de leurs projets."
+      - titre: Teacher Assitant · Le Wagon
+        detail: Freelance · depuis 2024
+        missions:
+          - "Encadrement des apprenants sur des sessions de Helpdesk consacrées aux exercices du Bootcamp, ou au développement de leurs projets."
   - titre: Projets
     lignes:
       - titre: SafePills
@@ -43,5 +53,5 @@ blocs:
         detail: Le Wagon · 2023 — 2024
 passerelle:
   vers: pharmacie
-  label: Aussi pharmacien # [À VALIDER]
+  label: Aussi pharmacien
   phrase: "Une spécialité santé : je parle le langage de vos utilisateurs"
