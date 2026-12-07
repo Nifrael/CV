@@ -19,7 +19,14 @@ const univers = defineCollection({
     blocs: z.array(
       z.object({
         titre: z.string(),
-        lignes: z.array(z.object({ titre: z.string(), detail: z.string() })),
+        lignes: z.array(
+          z.object({
+            titre: z.string(),
+            detail: z.string(),
+            // Facultatif : si présent, la ligne devient dépliable
+            missions: z.array(z.string()).optional(),
+          }),
+        ),
       }),
     ),
     // Lien discret vers l'autre casquette, en bas du panneau
