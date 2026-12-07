@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import Panneau from "@/components/UI/Panneau.astro";
+import Ligne from "@/components/Panneaux/Ligne.astro";
 
 type Props = {
   univers: CollectionEntry<"univers">;
@@ -25,10 +26,7 @@ const titreId = `titre-${univers.id}`;
         <h3 class="bloc__titre">{bloc.titre}</h3>
         <ul class="bloc__lignes" role="list">
           {bloc.lignes.map((ligne) => (
-            <li class="ligne">
-              <span class="ligne__titre">{ligne.titre}</span>
-              <span class="ligne__detail">{ligne.detail}</span>
-            </li>
+            <Ligne ligne={ligne} />
           ))}
         </ul>
       </section>
@@ -77,7 +75,7 @@ const titreId = `titre-${univers.id}`;
 
   .bloc__titre {
     font-family: var(--font-text);
-    font-size: var(--little-text);
+    font-size: var(--p);
     font-weight: 600;
     color: var(--color-accent);
   }
@@ -86,25 +84,6 @@ const titreId = `titre-${univers.id}`;
     display: flex;
     flex-direction: column;
     gap: var(--espace-m);
-  }
-
-  .ligne {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espace-xs);
-    padding-bottom: var(--espace-m);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .ligne__titre {
-    font-family: var(--font-title);
-    font-size: var(--h4);
-    line-height: 1.15;
-  }
-
-  .ligne__detail {
-    font-size: var(--little-text);
-    color: var(--color-text-secondary);
   }
 
   .passerelle {
