@@ -1,0 +1,205 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+// Une ligne d'un bloc (poste, diplôme…). Avec des missions, elle devient un
+// <details> natif : dépliable au clic et au clavier, sans JavaScript.
+type Props = {
+  ligne: CollectionEntry<"univers">["data"]["blocs"][number]["lignes"][number];
+};
+
+const { ligne } = Astro.props;
+const { titre, detail, missions = [] } = ligne;
+---
+
+{
+  missions.length > 0 ? (
+    <li>
+      <details class="ligne ligne--depliable">
+        <summary class="ligne__resume">
+          <span class="ligne__titre">{titre}</span>
+          <span class="ligne__signe" aria-hidden="true" />
+          <span class="visually-hidden">, {missions.length} missions</span>
+          <span class="ligne__detail">{detail}</span>
+        </summary>
+        <ul class="ligne__missions" role="list">
+          {missions.map((mission) => (
+            <li class="mission">{mission}</li>
+          ))}
+        </ul>
+      </details>
+    </li>
+  ) : (
+    <li class="ligne">
+      <span class="ligne__titre">{titre}</span>
+      <span class="ligne__detail">{detail}</span>
+    </li>
+  )
+}
+
+<style lang="scss">
+  .ligne {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-xs);
+    padding-bottom: var(--espace-m);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ligne__titre {
+    font-family: var(--font-title);
+    font-size: var(--h4);
+    line-height: 1.15;
+  }
+
+  .ligne__detail {
+    font-size: var(--little-text);
+    color: var(--color-text-secondary);
+  }
+
+  // --- Ligne dépliable ---
+
+  .ligne--depliable {
+    position: relative;
+    display: block;
+
+    // Trait d'accent qui se remplit par-dessus le filet gris
+    // (transform uniquement : pas de recalcul de mise en page)
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--color-accent-vif);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    &:hover::after,
+    &[open]::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .ligne__resume {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--espace-m);
+    row-gap: var(--espace-xs);
+    cursor: pointer;
+    list-style: none; // retire le triangle natif
+
+    &::-webkit-details-marker {
+      display: none; // idem, pour Safari
+    }
+
+    .ligne__detail {
+      grid-column: 1;
+    }
+  }
+
+  // « + » fermé, « – » ouvert : deux barres croisées ; à l'ouverture,
+  // la barre verticale s'écrase (scaleY), seule la barre horizontale reste
+  .ligne__signe {
+    position: relative;
+    align-self: center;
+    // Même taille que le texte de détail : le signe reste discret
+    width: var(--little-text);
+    height: var(--little-text);
+    color: var(--color-accent);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      background: currentColor;
+    }
+
+    &::before {
+      height: 2px;
+    }
+
+    &::after {
+      width: 2px;
+    }
+
+    .ligne--depliable[open] &::after {
+      transform: scaleY(0);
+    }
+  }
+
+  .ligne__missions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-s);
+    padding-top: var(--espace-m);
+    padding-left: var(--espace-m);
+    border-left: 2px solid var(--color-accent-vif);
+    margin-top: var(--espace-m);
+    max-width: var(--largeur-texte);
+    color: var(--color-text-body);
+    line-height: 1.5;
+  }
+
+  // --- Animations ---
+  // Exception documentée (CLAUDE.md §5) : la hauteur du contenu d'un <details>
+  // s'anime via interpolate-size. Chrome/Edge seulement ; ailleurs, ouverture
+  // instantanée. Tout est coupé si l'utilisateur demande moins d'animations.
+  @media (prefers-reduced-motion: no-preference) {
+    .ligne--depliable {
+      interpolate-size: allow-keywords;
+
+      &::after,
+      .ligne__signe::after {
+        transition: transform 0.3s ease;
+      }
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size 0.25s ease,
+          content-visibility 0.25s allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+      }
+    }
+
+    // Les missions arrivent en cascade
+    .mission {
+      opacity: 0;
+      transform: translateY(var(--espace-s));
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+
+      .ligne--depliable[open] & {
+        opacity: 1;
+        transform: none;
+      }
+
+      @for $i from 1 through 8 {
+        .ligne--depliable[open] &:nth-child(#{$i}) {
+          transition-delay: #{$i * 40}ms;
+        }
+      }
+    }
+  }
+
+  // À l'impression, tout est déplié
+  @media print {
+    .ligne--depliable::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+
+    .mission {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

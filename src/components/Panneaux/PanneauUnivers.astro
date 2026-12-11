@@ -1,0 +1,124 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Panneau from "@/components/UI/Panneau.astro";
+import Ligne from "@/components/Panneaux/Ligne.astro";
+
+type Props = {
+  univers: CollectionEntry<"univers">;
+  cible: CollectionEntry<"univers">; // casquette vers laquelle pointe la passerelle
+};
+
+const { univers, cible } = Astro.props;
+const { titre, intro, blocs, couleur, passerelle } = univers.data;
+const titreId = `titre-${univers.id}`;
+---
+
+<Panneau id={univers.id} titreId={titreId} univers={couleur}>
+  <header class="entete">
+    <span class="entete__trait" aria-hidden="true"></span>
+    <h2 id={titreId} class="entete__titre">{titre}</h2>
+    <p class="entete__intro">{intro}</p>
+  </header>
+
+  {
+    blocs.map((bloc) => (
+      <section class="bloc">
+        <h3 class="bloc__titre">{bloc.titre}</h3>
+        <ul class="bloc__lignes" role="list">
+          {bloc.lignes.map((ligne) => (
+            <Ligne ligne={ligne} />
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <a class="passerelle" href={`#${cible.id}`}>
+    <span class="passerelle__label" data-univers={cible.data.couleur}>{passerelle.label}</span>
+    <span class="passerelle__phrase">{passerelle.phrase} →</span>
+  </a>
+</Panneau>
+
+<style lang="scss">
+  @use "@styles/config/variables" as *;
+  @use "@styles/config/mixin" as *;
+
+  .entete {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-m);
+  }
+
+  .entete__trait {
+    width: 4.5rem;
+    height: 6px;
+    background: var(--color-accent-vif);
+  }
+
+  .entete__titre {
+    font-size: var(--display-m);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    color: var(--color-accent);
+  }
+
+  .entete__intro {
+    max-width: var(--largeur-texte);
+    line-height: 1.55;
+    color: var(--color-text-body);
+  }
+
+  .bloc {
+    display: grid;
+    gap: var(--espace-m);
+  }
+
+  .bloc__titre {
+    font-family: var(--font-text);
+    font-size: var(--p);
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .bloc__lignes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-m);
+  }
+
+  .passerelle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-xs);
+    padding-top: var(--espace-l);
+    border-top: 1px solid var(--color-border-strong);
+    text-decoration: none;
+
+    &:hover .passerelle__phrase {
+      text-decoration: underline;
+    }
+  }
+
+  .passerelle__label {
+    font-size: var(--little-text);
+    color: var(--color-accent);
+  }
+
+  .passerelle__phrase {
+    font-family: var(--font-title);
+    font-size: var(--h5);
+    line-height: 1.2;
+  }
+
+  // Ordinateur : titre du bloc à gauche, lignes à droite
+  @include breakpoint-up($breakpoint-tablet) {
+    .bloc {
+      grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+      gap: var(--espace-l);
+    }
+
+    .bloc__titre {
+      padding-top: var(--espace-s);
+    }
+  }
+</style>

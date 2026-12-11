@@ -1,0 +1,126 @@
+---
+import Panneau from "@/components/UI/Panneau.astro";
+
+type Props = {
+  loisirs: {
+    titre: string;
+    liste: { nom: string; detail: string }[];
+  };
+};
+
+const { loisirs } = Astro.props;
+---
+
+<!-- Seul panneau « libre » du CV : un loisir par ligne, en grand serif, en zigzag -->
+<Panneau id="loisirs" titreId="titre-loisirs" univers="loisirs">
+  <header class="entete">
+    <span class="entete__trait" aria-hidden="true"></span>
+    <h2 id="titre-loisirs" class="entete__titre">{loisirs.titre}</h2>
+  </header>
+
+  <ul class="liste" role="list">
+    {
+      loisirs.liste.map((loisir) => (
+        <li class="loisir">
+          <span class="loisir__nom">{loisir.nom}</span>
+          <span class="loisir__detail">{loisir.detail}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Panneau>
+
+<style lang="scss">
+  @use "@styles/config/variables" as *;
+  @use "@styles/config/mixin" as *;
+
+  .entete {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-m);
+  }
+
+  .entete__trait {
+    width: 4.5rem;
+    height: 6px;
+    background: var(--color-accent-vif);
+  }
+
+  // Même titre que les panneaux Pharmacie et Web : il domine, les loisirs suivent
+  .entete__titre {
+    font-size: var(--display-m);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    color: var(--color-accent);
+  }
+
+  // Un loisir par ligne, en zigzag : un à gauche, le suivant à droite.
+  // Une seule idée à la fois reste lisible ; l'alternance évite l'effet « liste ».
+  .liste {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-l);
+  }
+
+  .loisir {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-s);
+    max-width: 100%;
+
+    &:nth-child(even) {
+      align-self: flex-end;
+      text-align: end;
+    }
+
+    // Un sur deux en italique bordeaux vif : la variation passe par le style, plus par la taille
+    &:nth-child(even) .loisir__nom {
+      font-style: italic;
+      color: var(--color-accent-vif);
+    }
+  }
+
+  .loisir__nom {
+    font-family: var(--font-title);
+    font-size: var(--h2);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+    overflow-wrap: anywhere; // un mot très long ne déborde pas sur téléphone
+  }
+
+  .loisir__detail {
+    max-width: 18rem;
+    font-size: var(--little-text);
+    color: var(--color-text-secondary);
+  }
+
+  // Grand écran : la phrase se place à côté du mot, sur sa ligne de base,
+  // du côté intérieur de la page
+  @include breakpoint-up($breakpoint-tablet) {
+    .loisir {
+      flex-direction: row;
+      align-items: baseline;
+      gap: var(--espace-l);
+
+      &:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+    }
+  }
+
+  // Au survol, le mot glisse légèrement (seulement si le mouvement est accepté)
+  @media (prefers-reduced-motion: no-preference) {
+    .loisir__nom {
+      transition: transform 0.3s ease;
+    }
+
+    .loisir:hover .loisir__nom {
+      transform: translateX(var(--espace-s));
+    }
+
+    .loisir:nth-child(even):hover .loisir__nom {
+      transform: translateX(calc(var(--espace-s) * -1));
+    }
+  }
+</style>

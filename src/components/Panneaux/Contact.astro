@@ -1,0 +1,52 @@
+---
+import Panneau from "@/components/UI/Panneau.astro";
+
+type Props = {
+  contact: {
+    titre: string;
+    liens: { libelle: string; url: string }[];
+  };
+};
+
+const { contact } = Astro.props;
+---
+
+<Panneau id="contact" titreId="titre-contact">
+  <h2 id="titre-contact" class="contact__titre">{contact.titre}</h2>
+  <ul class="contact__liens" role="list">
+    {
+      contact.liens.map((lien) => (
+        <li>
+          <a class="contact__lien" href={lien.url}>{lien.libelle}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Panneau>
+
+<style lang="scss">
+  .contact__titre {
+    font-size: var(--display-m);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  .contact__liens {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact__lien {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-title);
+    font-size: var(--h3);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+</style>

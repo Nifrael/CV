@@ -1,0 +1,19 @@
+// Couleur d'accent selon l'univers.
+// Tout élément qui porte data-univers (onglet, panneau, mot du titre) redéfinit
+// --color-accent pour lui-même et ses enfants : les composants n'écrivent que
+// var(--color-accent), jamais la couleur d'un univers en particulier.
+
+[data-univers="pharma"] {
+  --color-accent: var(--color-pharma);
+  --color-accent-vif: var(--color-pharma-vif);
+}
+
+[data-univers="web"] {
+  --color-accent: var(--color-web);
+  --color-accent-vif: var(--color-web-vif);
+}
+
+[data-univers="loisirs"] {
+  --color-accent: var(--color-loisirs);
+  --color-accent-vif: var(--color-loisirs-vif);
+}

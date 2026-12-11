@@ -1,0 +1,57 @@
+ordre: 2
+couleur: web
+onglet:
+  libelle: Développement web
+  libelleCourt: Web
+  resume: Freelance, Enseignement, IA
+titre: Développeur web
+intro: >-
+  Développeur freelance et formateur au Wagon : des sites sobres, rapides et
+  accessibles, du design à la mise en ligne. [À VALIDER]
+blocs:
+  - titre: Expérience
+    lignes:
+      - titre: Développeur web freelance
+        detail: À distance · depuis 2024
+        missions:
+          - "Développement de sites internet pour des clients aux objectifs précis."
+          - "Entretien avec les clients pour connaître leurs besoins, afin de proposer un produit le plus adapté aux demandes."
+      - titre: Lead Teacher · Le Wagon
+        detail: Freelance · depuis 2025
+        missions:
+          - "Animation de livecodes dans le cadre du bootcamp de développement web."
+          - "Encadrement des apprenants sur des sessions de Helpdesk consacrées aux exercices du Bootcamp, ou au développement de leurs projets."
+      - titre: Teacher Assitant · Le Wagon
+        detail: Freelance · depuis 2024
+        missions:
+          - "Encadrement des apprenants sur des sessions de Helpdesk consacrées aux exercices du Bootcamp, ou au développement de leurs projets."
+  - titre: Projets
+    lignes:
+      - titre: SafePills
+        detail: >-
+          Compatibilité d'un médicament sans ordonnance avec son profil de santé
+          · Astro, React, FastAPI, Gemini
+      - titre: MAM'CRAM
+        detail: Site vitrine d'un atelier de macramé, avec CMS · Astro, TypeScript, Keystatic, Cloudflare
+      - titre: Jeannelle
+        detail: Site vitrine d'un espace bien-être · Astro, TypeScript, Sass
+      - titre: L'Instant Soleana
+        detail: Site de soins et prestations · Astro, SCSS, JavaScript
+  - titre: Stack
+    lignes:
+      - titre: Astro · TypeScript · SCSS · React
+        detail: Front-end
+      - titre: Python · FastAPI · Node.js · Ruby on Rails
+        detail: Back-end
+      - titre: Accessibilité · Performance · SEO
+        detail: Qualité · Git, Figma, Cloudflare
+  - titre: Formation
+    lignes:
+      - titre: Master « Desarrollo con IA », développer avec l'IA
+        detail: BIG school · 2025 — 2026
+      - titre: Bootcamp développement web
+        detail: Le Wagon · 2023 — 2024
+passerelle:
+  vers: pharmacie
+  label: Aussi pharmacien
+  phrase: "Une spécialité santé : je parle le langage de vos utilisateurs"

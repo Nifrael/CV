@@ -1,0 +1,77 @@
+ordre: 1
+couleur: pharma
+onglet:
+  libelle: Pharmacie
+  libelleCourt: Pharmacie
+  resume: PUI, Officine, Enseignement
+titre: Docteur en pharmacie
+intro: >-
+  Pharmacien adjoint chez les sapeurs-pompiers depuis 2019, coordinateur du vaccinodrome de Perpignan lors des vaccinations contre le COVID-19, chef de service depuis 2025.
+blocs:
+  - titre: Expérience
+    lignes:
+      - titre: Pharmacien chef de service
+        detail: SDIS 66, sapeurs-pompiers des Pyrénées-Orientales · Perpignan · 2019 - 2026
+        missions:
+          - "Encadrement des logisiticiens et préparateurs en pharmacie."
+          - "Gestion des commandes, des réceptions et de la facturation correspondante."
+          - "Gestion et respect du budget de l'année N et prévision de l'année N+1."
+          - "Travail transversal avec les médecins et infirmiers de la Sous-Direction de Santé du SDIS 66."
+          - "Gestion de la logisitique et conservation des médicaments et dispositifs médicaux dans les VSAV et casernes."
+          - "Contrôle de la délivrance en lien avec les utilisations sur interventions par les personnels médicaux et paramédicaux."
+          - "Conseil pharmaceutique sur le choix des molécules et des dispositifs médicaux mis à disposition du personnel médical et paramédical."
+          - "Support logistique sur les interventions importantes d'ampleur : plans nombreuses victimes, feux de grande envergure."
+      - titre: Intervenant en immunologie et infectiologie
+        detail: GRETA · Perpignan · Depuis 2023
+        missions:
+          - "Encadrement des apprenants."
+          - "Dispensation de cours magistraux sur supports adaptés au maximum aux apprenants."
+          - "Surveillance d'examens de fin de semestre."
+      - titre: Pharmacien gérant et coordinateur du vaccinodrome
+        detail: Vaccinodrome de Perpignan · 2021 — 2022
+        missions:
+          - "Responsabilité et gestion des flacons mis à disposition par l'Etat."
+          - "Gestion des commandes à l'ARS en adéquation avec les rendez-vous Doctolib, dans le cadre de la péremption courtes des flacons."
+          - "Participation à l'organisation des flux du vaccinodrome pour assurer une fluidité de passage des patients."
+          - "Encadrement des infirmiers à la zone de préparation avec application des règles de bonnes pratiques."
+          - "Sélection et formations de professionels de santé à l'encadrement de la zone de préparation."
+          - "Travail multidisciplinaire dans l'organisation de la structure."
+      - titre: Salarié étudiant en pharmacie d'officine
+        detail: Pharmacie du Polygone · Perpignan · 2013 — 2018
+        missions:
+          - "Commande, réception et dispensation des médicaments et produits de santé, avec conseils associés."
+          - "Contact avec grossistes et fournisseurs dans le cadre d'une rupture de stock."
+          - "Promotion de la prévention au comptoir autant que faire se peut."
+      - titre: Externe en pharmacie hospitalière
+        detail: >-
+          Centre hospitalier de Perpignan · 2016
+        missions:
+          - "Rédaction des livrets Antidotes et Médicaments d'urgence."
+      - titre: Externe en médecine interne et en soins intensifs de cardiologie
+        detail: CHU de Montpellier · 2015 — 2016
+        missions:
+          - "Rédaction de l'étude 'Reasons of Under Prescription in Heart Failure' en USIC."
+          - "Entretiens pharmaceutique sur les AVK et prévention sur les conséquences de la consommation de tabac."
+          - "Conciliation médicamenteuse en Service de Médecine Interne."
+  - titre: Recherche
+    lignes:
+      - titre: Thèse sur l'insuffisance cardiaque
+        detail: >-
+          Pistes pour une amélioration de la prescription hospitalière, de la
+          prise en charge à l'officine et de la prévention · 2017
+      - titre: « Reasons of Under Prescription in Heart Failure »
+        detail: >-
+          Auteur principal · Poster présenté au congrès international de
+          l'insuffisance cardiaque à Florence · 2016
+  - titre: Formation
+    lignes:
+      - titre: Doctorat en pharmacie, mention très bien
+        detail: Université de Montpellier · 2011 — 2017
+      - titre: DU Pharmacien de Sapeurs-Pompiers (SSSM)
+        detail: Universités de Limoges et de Bordeaux · 2021
+      - titre: "DU « Dopage : de l'analyse à la prévention »"
+        detail: Université de Montpellier · 2020
+passerelle:
+  vers: developpeur
+  label: Lorsque les deux univers se croisent...
+  phrase: "SafePills : un outil d'aide à l'automédication en bêta"

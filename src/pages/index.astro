@@ -1,9 +1,55 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
+import Navigation from "@/components/Global/Navigation.astro";
+import Accueil from "@/components/Panneaux/Accueil.astro";
+import PanneauUnivers from "@/components/Panneaux/PanneauUnivers.astro";
+import Loisirs from "@/components/Panneaux/Loisirs.astro";
+import Contact from "@/components/Panneaux/Contact.astro";
+import { profil, loisirs, contact } from "@/data/profil";
+import { universTries, cibleDePasserelle } from "@/lib/univers";
+
+const univers = universTries(await getCollection("univers"));
 ---
 
-<Layout titre="CV" description="[À VALIDER] Description du CV">
-  <main class="container">
-    <h1>CV</h1>
-  </main>
+<Layout titre={`${profil.prenom} ${profil.nom} — CV`} description={profil.description}>
+  <div class="cv">
+    <Navigation nom={profil} univers={univers} loisirs={loisirs.onglet} contact={contact.onglet} />
+
+    <main class="cv__contenu">
+      <Accueil profil={profil} />
+      {univers.map((u) => <PanneauUnivers univers={u} cible={cibleDePasserelle(univers, u)} />)}
+      <Loisirs loisirs={loisirs} />
+      <Contact contact={contact} />
+    </main>
+  </div>
 </Layout>
+
+<script>
+  import "@/scripts/onglets";
+</script>
+
+<style lang="scss">
+  @use "@styles/config/variables" as *;
+  @use "@styles/config/mixin" as *;
+
+  .cv__contenu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-xxl); // espace entre panneaux quand JS est absent
+    padding: var(--espace-xl) var(--espace-l);
+  }
+
+  @include breakpoint-up($breakpoint-desktop) {
+    .cv {
+      display: grid;
+      // Pleine largeur : la bande reste collée au bord gauche quelle que soit la
+      // taille de l'écran. La largeur de lecture est limitée par les panneaux eux-mêmes.
+      grid-template-columns: var(--largeur-navigation) minmax(0, 1fr);
+    }
+
+    .cv__contenu {
+      padding: var(--espace-xl);
+    }
+  }
+</style>

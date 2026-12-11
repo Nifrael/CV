@@ -1,0 +1,143 @@
+---
+import Panneau from "@/components/UI/Panneau.astro";
+import { Image } from "astro:assets";
+import photo from "@/assets/images/julien.jpg";
+
+type Props = {
+  profil: {
+    prenom: string;
+    nom: string;
+    titrePharma: string;
+    titreWeb: string;
+    photoAlt: string;
+    accroche: string;
+    invitation: string;
+  };
+};
+
+const { profil } = Astro.props;
+---
+
+<Panneau id="accueil" titreId="titre-accueil" actif>
+  <div class="accueil">
+    <div class="accueil__haut">
+      <Image
+        class="accueil__photo"
+        src={photo}
+        alt={profil.photoAlt}
+        widths={[320, 480, 640]}
+        sizes="(min-width: 1024px) 16rem, 60vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <h1 id="titre-accueil" class="accueil__nom">{profil.prenom}<br /><em>{profil.nom}</em></h1>
+    </div>
+
+    <p class="accueil__titres">
+      <span data-univers="pharma">{profil.titrePharma}</span><br />
+      <em data-univers="web">{profil.titreWeb}</em>
+    </p>
+
+    <p class="accueil__accroche">{profil.accroche}</p>
+
+    <p class="accueil__invitation">{profil.invitation}</p>
+  </div>
+</Panneau>
+
+<style lang="scss">
+  @use "@styles/config/variables" as *;
+  @use "@styles/config/mixin" as *;
+
+  // Espacement plus serré que celui des panneaux : l'accueil doit tenir dans un écran
+  .accueil {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-l);
+  }
+
+  // Téléphone : photo au-dessus du nom.
+  // Le bloc est un conteneur : la taille du nom suit la place qu'il a réellement
+  // (unité cqi), pas la largeur de l'écran.
+  .accueil__haut {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-l);
+  }
+
+  .accueil__photo {
+    width: 60%;
+    max-width: 16rem;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--rayon-m);
+    // Éclaircit le fond gris du dessin ; les traits, très foncés, changent à peine.
+    // 1 = image d'origine ; augmenter pour un fond plus clair.
+    filter: brightness(1.2);
+  }
+
+  .accueil__nom {
+    font-size: var(--display);
+    line-height: 0.84;
+    letter-spacing: -0.03em;
+
+    em {
+      color: var(--color-fjord);
+    }
+  }
+
+  // Ordinateur, quelle que soit la largeur : photo à gauche, nom à droite.
+  // Tout est proportionnel à la largeur du bloc (cqi) : photo = 30 % (16rem max),
+  // nom = 15 %. « Marchand » mesure ~3,6 fois sa taille de police : il tient donc
+  // toujours à côté de la photo, de 1024 px aux très grands écrans.
+  @include breakpoint-up($breakpoint-desktop) {
+    .accueil__haut {
+      display: grid;
+      grid-template-columns: min(16rem, 30cqi) minmax(0, 1fr);
+      align-items: center;
+      column-gap: var(--espace-xl);
+    }
+
+    .accueil__photo {
+      width: 100%;
+    }
+
+    .accueil__nom {
+      font-size: min(var(--display), 15cqi);
+    }
+  }
+
+  .accueil__titres {
+    font-family: var(--font-title);
+    font-size: var(--h3);
+    line-height: 1.08;
+
+    span,
+    em {
+      color: var(--color-accent);
+    }
+  }
+
+  .accueil__accroche {
+    max-width: var(--largeur-texte);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-text-body);
+  }
+
+  .accueil__invitation {
+    font-size: var(--little-text);
+    color: var(--color-text-secondary);
+  }
+
+  // Ordinateur : l'accueil occupe exactement la hauteur de l'écran (moins les marges
+  // de <main>), contenu centré verticalement, sans défilement.
+  @include breakpoint-up($breakpoint-desktop) {
+    .accueil {
+      min-height: calc(100dvh - 2 * var(--espace-xl));
+      justify-content: center;
+    }
+  }
+</style>

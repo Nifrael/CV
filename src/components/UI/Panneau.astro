@@ -1,0 +1,51 @@
+---
+import type { Couleur } from "@/lib/univers";
+
+// Enveloppe commune des panneaux. Sans JS, tous les panneaux s'affichent
+// les uns sous les autres ; avec JS, seul celui qui porte data-actif est visible.
+type Props = {
+  id: string;
+  titreId: string;
+  univers?: Couleur | "loisirs"; // loisirs : teinte propre, hors collection
+  actif?: boolean;
+};
+
+const { id, titreId, univers, actif = false } = Astro.props;
+---
+
+<section
+  class="panneau"
+  id={id}
+  aria-labelledby={titreId}
+  data-panneau
+  data-univers={univers}
+  data-actif={actif ? "" : undefined}
+>
+  <slot />
+</section>
+
+<style lang="scss">
+  .panneau {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-xl);
+    max-width: 60rem;
+  }
+
+  :global(.js) .panneau:not([data-actif]) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .panneau[data-actif] {
+      animation: apparition 0.45s ease both;
+    }
+  }
+
+  @keyframes apparition {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+</style>

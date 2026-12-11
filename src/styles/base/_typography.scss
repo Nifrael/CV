@@ -10,7 +10,10 @@
 h1,
 h2,
 h3 {
-  font-family: var(--font-title, system-ui, sans-serif);
+  font-family: var(--font-title);
+  // Instrument Serif n'existe qu'en 400 : sans cette ligne, le navigateur
+  // fabriquerait un faux gras (les titres sont en gras par défaut).
+  font-weight: 400;
   line-height: 1.2;
 }
 
@@ -19,7 +22,7 @@ h5,
 h6,
 p,
 a {
-  font-family: var(--font-text, system-ui, sans-serif);
+  font-family: var(--font-text);
 }
 
 h6,
