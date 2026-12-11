@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import photo from "@/assets/images/julien.jpg";
 
 type Props = {
   nom: { prenom: string; nom: string };
@@ -21,7 +23,11 @@ const onglets = [
 <nav class="navigation" aria-label="CV" data-navigation>
   <!-- Le span garde le prénom et le nom dans un seul bloc de texte : dans un lien
        en flex, l'espace entre deux éléments séparés disparaîtrait. -->
-  <a class="navigation__nom" href="#accueil"><span>{nom.prenom} <em>{nom.nom}</em></span></a>
+  <!-- alt="" : le nom écrit juste à côté porte déjà le sens du lien -->
+  <a class="navigation__nom" href="#accueil">
+    <Image class="navigation__photo" src={photo} alt="" width={48} densities={[1, 2]} loading="eager" />
+    <span>{nom.prenom} <em>{nom.nom}</em></span>
+  </a>
 
   <!-- Liens d'ancre sans JS ; le script onglets.ts en fait de vrais onglets -->
   <ul class="navigation__onglets" role="list" data-onglets>
@@ -71,8 +77,19 @@ const onglets = [
     align-items: center;
     min-height: 2.75rem;
     font-family: var(--font-title);
+    gap: var(--espace-s);
     font-size: var(--h4);
     text-decoration: none;
+  }
+
+  // Même hauteur que la zone cliquable : la barre collante du téléphone ne grandit pas
+  .navigation__photo {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: var(--rayon-rond);
+    object-fit: cover;
   }
 
   // Téléphone : onglets côte à côte, soulignés quand actifs
